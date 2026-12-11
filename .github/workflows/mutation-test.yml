@@ -1,0 +1,12 @@
+name: Mutation Testing
+
+on:
+  push:
+
+jobs:
+  mutation-testing:
+    uses: raneomik/ci/.github/workflows/php-mutation.yml@v1
+    secrets:
+      STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
+    with:
+      coverage: pcov

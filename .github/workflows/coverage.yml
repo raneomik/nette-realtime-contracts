@@ -1,0 +1,17 @@
+name: Test Coverage
+
+on:
+  push:
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  coverage:
+    uses: raneomik/ci/.github/workflows/php-coverage.yml@v1
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+    with:
+      test-report-format: tester-junit
+      coverage: pcov

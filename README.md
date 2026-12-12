@@ -1,4 +1,9 @@
 # nette-realtime-contracts
+[![.github/workflows/ci.yml](https://github.com/raneomik/nette-realtime-contracts/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/raneomik/nette-realtime-contracts/actions/workflows/ci.yml)
+[![.github/workflows/coverage.yml](https://github.com/raneomik/nette-realtime-contracts/actions/workflows/coverage.yml/badge.svg?style=flat-square)](https://github.com/raneomik/nette-realtime-contracts/actions/workflows/coverage.yml)
+[![codecov](https://codecov.io/gh/raneomik/nette-realtime-contracts/graph/badge.svg?token=Bc23JJTFL0&style=flat-square)](https://codecov.io/gh/raneomik/nette-realtime-contracts)
+[![Mutation Testing](https://github.com/raneomik/nette-realtime-contracts/actions/workflows/mutation-test.yml/badge.svg)](https://github.com/raneomik/nette-realtime-contracts/actions/workflows/mutation-test.yml)
+[![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Franeomik%2Fnette-realtime-contracts%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/raneomik/nette-realtime-contracts/main)
 
 What [raneomik/nette-mercure](https://github.com/raneomik/nette-mercure) and
 [raneomik/nette-pwa](https://github.com/raneomik/nette-pwa) share, so one application service answers both:

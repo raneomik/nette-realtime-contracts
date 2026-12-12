@@ -6,6 +6,7 @@ namespace Tests\Raneomik\NetteRealtimeContracts\Unit\Topic;
 
 require \dirname(__DIR__, 2) . '/bootstrap.php';
 
+use Nette\Security\IIdentity;
 use Nette\Security\SimpleIdentity;
 use Nette\Security\User;
 use Nette\Security\UserStorage;
@@ -68,7 +69,7 @@ final class AllowedTopicsTest extends TestCase
 
             private ?SimpleIdentity $identity = null;
 
-            public function saveAuthentication(\Nette\Security\IIdentity $identity): void
+            public function saveAuthentication(IIdentity $identity): void
             {
                 $this->in = true;
                 $this->identity = $identity instanceof SimpleIdentity ? $identity : null;

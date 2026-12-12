@@ -14,13 +14,19 @@
     "php": ">=8.3"
   },
   "require-dev": {
+    "contributte/translation": "^2.0",
     "infection/infection": "^0.35.8",
+    "nette/security": "^3.2",
     "nette/tester": "^2.6",
     "phpro/grumphp": "^2.23",
     "phpstan/phpstan": "^2.1",
     "raneomik/infection-tester-adapter": "^0.3.3",
     "rector/rector": "^2.7",
     "symplify/easy-coding-standard": "^13.3"
+  },
+  "suggest": {
+    "contributte/translation": "ContributteLocaleSwitcher: a LocaleSwitcher over its Translator",
+    "nette/security": "AllowedTopics: \"{user}\" for the id of the logged-in user"
   },
   "autoload": {
     "psr-4": {

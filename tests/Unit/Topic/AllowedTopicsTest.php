@@ -6,6 +6,9 @@ namespace Tests\Raneomik\NetteRealtimeContracts\Unit\Topic;
 
 require \dirname(__DIR__, 2) . '/bootstrap.php';
 
+use Nette\Security\SimpleIdentity;
+use Nette\Security\User;
+use Nette\Security\UserStorage;
 use Raneomik\NetteRealtimeContracts\Topic\AllowedTopics;
 use Tester\Assert;
 use Tester\TestCase;
@@ -56,6 +59,55 @@ final class AllowedTopicsTest extends TestCase
         Assert::true($topics->isAllowed('a.b'));
         Assert::false($topics->isAllowed('axb'));
         Assert::true($topics->isAllowed('c~d'));
+    }
+
+    public function testUserIsTheLoggedInUserOnly(): void
+    {
+        $user = new User(new class() implements UserStorage {
+            private bool $in = false;
+
+            private ?SimpleIdentity $identity = null;
+
+            public function saveAuthentication(\Nette\Security\IIdentity $identity): void
+            {
+                $this->in = true;
+                $this->identity = $identity instanceof SimpleIdentity ? $identity : null;
+            }
+
+            public function clearAuthentication(bool $clearIdentity): void
+            {
+                $this->in = false;
+            }
+
+            public function getState(): array
+            {
+                return [$this->in, $this->identity, null];
+            }
+
+            public function setExpiration(?string $expire, bool $clearIdentity): void
+            {
+            }
+        });
+        $topics = new AllowedTopics(['news', 'player/{user}/*'], $user);
+
+        Assert::true($topics->isAllowed('news'));
+        Assert::false($topics->isAllowed('player/7/inbox'), "logged out: nobody's");
+        Assert::false($topics->isAllowed('player/{user}/inbox'), 'never the placeholder itself');
+
+        $user->login(new SimpleIdentity(7));
+        Assert::true($topics->isAllowed('player/7/inbox'), 'read on each call');
+        Assert::false($topics->isAllowed('player/8/inbox'));
+        Assert::false($topics->isAllowed('player/{user}/inbox'));
+
+        $user->login(new SimpleIdentity('a.b'));
+        Assert::true($topics->isAllowed('player/a.b/inbox'));
+        Assert::false($topics->isAllowed('player/axb/inbox'), 'the id is literal');
+    }
+
+    public function testUserWithoutNetteSecurityIsNobody(): void
+    {
+        Assert::false((new AllowedTopics(['player/{user}']))->isAllowed('player/7'));
+        Assert::false((new AllowedTopics(['player/{user}']))->isAllowed('player/{user}'));
     }
 
     public function testEmptyListDeniesAll(): void

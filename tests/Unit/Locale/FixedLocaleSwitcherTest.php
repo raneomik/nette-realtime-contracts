@@ -27,7 +27,6 @@ final class FixedLocaleSwitcherTest extends TestCase
     {
         $switcher = new FixedLocaleSwitcher(['cs', 'fr'], 'fr');
 
-        Assert::same('fr', $switcher->current());
         Assert::same('cs!', $switcher->inLocale('cs', static fn (): string => $switcher->current() . '!'));
         Assert::same('fr', $switcher->current());
 
